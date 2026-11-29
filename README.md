@@ -33,7 +33,7 @@ Settings are saved in `%APPDATA%\MouseFollower\settings.ini`.
 
 ## Troubleshooting
 
-- **Not in Discord's list:** turn on *Window → Show in taskbar*, then reopen Discord's share picker.
+- **Not in Discord's list:** turn on *Window → Show in taskbar*, then reopen Discord's share picker. Quick check: if "Mouse Follower" shows up in Alt+Tab, Discord should be able to list it.
 - **Discord shows black:** switch *Window* to *Behind other windows*.
 - **Laggy:** lower the frame rate or resolution.
 - **Fullscreen games** in exclusive fullscreen may show black; use borderless/windowed mode.

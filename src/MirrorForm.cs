@@ -87,6 +87,7 @@ namespace MouseFollower
             get
             {
                 var cp = base.CreateParams;
+                cp.Style |= WS_SYSMENU; // looks like a normal app to window pickers
                 cp.ExStyle = ComputeExStyle(cp.ExStyle);
                 return cp;
             }
@@ -94,7 +95,8 @@ namespace MouseFollower
 
         private int ComputeExStyle(int ex)
         {
-            ex |= WS_EX_NOACTIVATE;
+            // No WS_EX_NOACTIVATE: Discord's picker (like Alt+Tab) skips windows that have it.
+            ex &= ~WS_EX_NOACTIVATE;
             ex = _showInTaskbar ? ex | WS_EX_APPWINDOW : ex & ~WS_EX_APPWINDOW;
             if (_placement == Placement.Behind)
                 ex |= WS_EX_LAYERED | WS_EX_TRANSPARENT; // click-through
